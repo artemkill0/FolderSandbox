@@ -1,0 +1,119 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- Window / general -->
+    <sys:String x:Key="App.Title">FolderSandbox (Портативная)</sys:String>
+    <sys:String x:Key="Menu.Settings">Настройки</sys:String>
+    <sys:String x:Key="Menu.Settings.Access">_Настройки</sys:String>
+
+    <!-- Source/mode -->
+    <sys:String x:Key="Label.SourceFolder">Исходная папка:</sys:String>
+    <sys:String x:Key="Label.Mode">Режим:</sys:String>
+    <sys:String x:Key="Btn.Browse">Обзор...</sys:String>
+    <sys:String x:Key="Tip.SourcePath">Путь к исходной папке (поддерживаются Unicode и длинные пути).</sys:String>
+
+    <!-- Commands -->
+    <sys:String x:Key="Btn.CreateSandbox">Создать песочницу</sys:String>
+    <sys:String x:Key="Btn.RunCommand">Выполнить команду</sys:String>
+    <sys:String x:Key="Btn.OpenShell">Открыть консоль</sys:String>
+    <sys:String x:Key="Btn.RefreshDiff">Обновить diff</sys:String>
+    <sys:String x:Key="Tip.Command">Команда для запуска внутри рабочей папки песочницы (через cmd.exe /d /c).</sys:String>
+
+    <!-- Session -->
+    <sys:String x:Key="Label.SessionId">ID сессии:</sys:String>
+    <sys:String x:Key="Label.SandboxPath">Путь песочницы:</sys:String>
+    <sys:String x:Key="Label.Workspace">Рабочая папка:</sys:String>
+
+    <!-- Diff -->
+    <sys:String x:Key="Label.Diff">Изменения</sys:String>
+    <sys:String x:Key="Label.Filter">Фильтр:</sys:String>
+    <sys:String x:Key="Tip.Filter">Фильтр по пути (подстрока или маска * ?).</sys:String>
+    <sys:String x:Key="Btn.SelectAll">Выбрать все</sys:String>
+    <sys:String x:Key="Btn.SelectNone">Снять выбор</sys:String>
+    <sys:String x:Key="Col.Apply">Применить</sys:String>
+    <sys:String x:Key="Col.Status">Статус</sys:String>
+    <sys:String x:Key="Col.Path">Путь</sys:String>
+    <sys:String x:Key="Col.SizeBefore">Размер до</sys:String>
+    <sys:String x:Key="Col.SizeAfter">Размер после</sys:String>
+    <sys:String x:Key="Col.ModifiedBefore">Изменён до</sys:String>
+    <sys:String x:Key="Col.ModifiedAfter">Изменён после</sys:String>
+    <sys:String x:Key="Col.HashBefore">Хеш до</sys:String>
+    <sys:String x:Key="Col.HashAfter">Хеш после</sys:String>
+    <sys:String x:Key="Label.Detail">Детали / текстовый diff</sys:String>
+
+    <!-- Actions -->
+    <sys:String x:Key="Btn.ApplySelected">Применить выбранные</sys:String>
+    <sys:String x:Key="Btn.ApplyAll">Применить все</sys:String>
+    <sys:String x:Key="Btn.Discard">Отменить песочницу</sys:String>
+    <sys:String x:Key="Label.ConflictPolicy">Политика конфликтов:</sys:String>
+    <sys:String x:Key="Label.LastExitCode">Код выхода:</sys:String>
+
+    <!-- Log/status -->
+    <sys:String x:Key="Label.LogStatus">Журнал / статус</sys:String>
+    <sys:String x:Key="Btn.Clear">Очистить</sys:String>
+    <sys:String x:Key="Label.Status">Статус:</sys:String>
+
+    <!-- Settings dialog -->
+    <sys:String x:Key="Settings.Title">Настройки</sys:String>
+    <sys:String x:Key="Settings.Theme">Тема:</sys:String>
+    <sys:String x:Key="Settings.Language">Язык:</sys:String>
+    <sys:String x:Key="Settings.Theme.Light">Светлая</sys:String>
+    <sys:String x:Key="Settings.Theme.Dark">Тёмная</sys:String>
+    <sys:String x:Key="Settings.Language.En">English</sys:String>
+    <sys:String x:Key="Settings.Language.Ru">Русский</sys:String>
+    <sys:String x:Key="Settings.Save">Сохранить</sys:String>
+    <sys:String x:Key="Settings.Cancel">Отмена</sys:String>
+    <sys:String x:Key="Settings.Note">Тема и язык применяются сразу после сохранения.</sys:String>
+
+    <!-- Status/messages (C#) -->
+    <sys:String x:Key="Status.Ready">Готово.</sys:String>
+    <sys:String x:Key="Status.CoreNotAvailable">Сервис ядра недоступен (только UI).</sys:String>
+    <sys:String x:Key="Status.BrowseFailed">Ошибка выбора папки:</sys:String>
+    <sys:String x:Key="Status.SandboxCreated">Песочница создана:</sys:String>
+    <sys:String x:Key="Status.CommandRequired">Нужно указать команду.</sys:String>
+    <sys:String x:Key="Status.CommandFinished">Команда завершилась с кодом выхода</sys:String>
+    <sys:String x:Key="Status.NoActiveSession">Нет активной сессии.</sys:String>
+    <sys:String x:Key="Status.WorkspaceNotFound">Рабочая папка не найдена:</sys:String>
+    <sys:String x:Key="Status.ShellOpened">Консоль открыта в рабочей папке песочницы.</sys:String>
+    <sys:String x:Key="Status.FailedOpenShell">Не удалось открыть консоль:</sys:String>
+    <sys:String x:Key="Status.DiffReady">Diff готов:</sys:String>
+    <sys:String x:Key="Status.NoRowsSelected">Не выбрано ни одной строки.</sys:String>
+    <sys:String x:Key="Status.NoChangesToApply">Нет изменений для применения. Сначала обновите diff.</sys:String>
+    <sys:String x:Key="Status.ApplyCanceled">Применение отменено.</sys:String>
+    <sys:String x:Key="Status.AppliedWithConflicts">Применено с конфликтами: {0}.</sys:String>
+    <sys:String x:Key="Status.AppliedChanges">Применено изменений: {0}.</sys:String>
+    <sys:String x:Key="Status.DiscardCanceled">Отмена песочницы отменена.</sys:String>
+    <sys:String x:Key="Status.SessionDiscarded">Сессия удалена.</sys:String>
+    <sys:String x:Key="Status.SourceRequired">Нужно указать исходную папку.</sys:String>
+    <sys:String x:Key="Status.InvalidSourcePath">Некорректный путь к исходной папке:</sys:String>
+    <sys:String x:Key="Status.SourceNotFound">Исходная папка не существует:</sys:String>
+    <sys:String x:Key="Status.NoSessionCreateFirst">Нет активной сессии. Сначала создайте песочницу.</sys:String>
+    <sys:String x:Key="Status.Canceled">Отменено.</sys:String>
+    <sys:String x:Key="Status.Error">Ошибка:</sys:String>
+    <sys:String x:Key="Status.CreatingSandbox">Создание песочницы...</sys:String>
+    <sys:String x:Key="Status.PreparingSandbox">Подготовка песочницы...</sys:String>
+    <sys:String x:Key="Status.Running">Выполняется:</sys:String>
+    <sys:String x:Key="Status.ComputingDiff">Вычисление diff...</sys:String>
+    <sys:String x:Key="Status.ApplyingChanges">Применение изменений...</sys:String>
+    <sys:String x:Key="Status.DiscardingSandbox">Удаление песочницы...</sys:String>
+    <sys:String x:Key="Dialog.SelectSource">Выберите исходную папку для песочницы</sys:String>
+    <sys:String x:Key="Dialog.DiscardTitle">Удаление песочницы</sys:String>
+    <sys:String x:Key="Dialog.DiscardConfirm">Удалить сессию песочницы '{0}'?
+
+Это удалит данные рабочей папки песочницы (исходные файлы не изменятся).</sys:String>
+    <sys:String x:Key="Dialog.ApplyTitle">Применение изменений</sys:String>
+    <sys:String x:Key="Conflict.Title">Применение изменений</sys:String>
+    <sys:String x:Key="Conflict.Message">Применить изменения к исходной папке?</sys:String>
+    <sys:String x:Key="Conflict.Description">Если обнаружен конфликт (исходный файл изменился после создания песочницы), выберите способ решения:</sys:String>
+    <sys:String x:Key="Conflict.Policy">Политика конфликтов:</sys:String>
+    <sys:String x:Key="Conflict.Help">Оставить оба (рекомендуется): данные не теряются; создаётся копия .fsb-conflict. Перезаписать: заменить исходный файл. Пропустить: оставить конфликтующий исходный файл без изменений.</sys:String>
+    <sys:String x:Key="Conflict.Apply">Применить</sys:String>
+    <sys:String x:Key="Conflict.Cancel">Отмена</sys:String>
+    <sys:String x:Key="Dialog.ApplyCompletedWithConflicts">Применение завершено с конфликтами</sys:String>
+    <sys:String x:Key="Detail.SelectFile">Выберите изменённый файл, чтобы увидеть детали.</sys:String>
+    <sys:String x:Key="Detail.Failed">Не удалось построить представление деталей:</sys:String>
+    <sys:String x:Key="Detail.BinaryChanged">двоичный файл изменён</sys:String>
+    <sys:String x:Key="Log.SelectedAll">Выбраны все изменения.</sys:String>
+    <sys:String x:Key="Log.ClearedSelection">Выбор очищен.</sys:String>
+    <sys:String x:Key="Log.SourceFolder">Исходная папка:</sys:String>
+</ResourceDictionary>

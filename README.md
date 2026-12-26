@@ -68,8 +68,9 @@ dotnet publish src/FolderSandbox.Gui/FolderSandbox.Gui.csproj -c Release -r win-
 - `.github/workflows/release.yml` — push тега `v*`: publish win-x64 single-file для CLI/GUI, генерация `SHA256SUMS.txt`, создание GitHub Release и загрузка артефактов.
 
 Имена артефактов в GitHub Release:
-- `fsb.exe`
-- `FolderSandbox.exe`
+- `fsb-portable-win-x64.exe`
+- `FolderSandbox-portable-win-x64.exe`
+- `FolderSandbox-Setup-v0.2.0-win-x64.exe`
 - `SHA256SUMS.txt`
 
 Команда релиза (только после подтверждения готовности):
@@ -86,12 +87,13 @@ git push origin vX.Y.Z
 - `%LOCALAPPDATA%\FolderSandbox\sandboxes\<session-id>\`
 - `%LOCALAPPDATA%\FolderSandbox\logs\`
 
-## Лицензия
+## License
 
-TBD
+GPL-3.0. See [LICENSE](LICENSE).
+
 ## Installer (Windows)
 
-Inno Setup installer (`FolderSandbox-Setup-v0.1.0-win-x64.exe`) installs GUI + CLI to Program Files and can add `fsb` to PATH.
+Inno Setup installer (`FolderSandbox-Setup-v0.2.0-win-x64.exe`) installs GUI + CLI to Program Files and can add `fsb` to PATH.
 
 Build locally (requires Inno Setup 6):
 

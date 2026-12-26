@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
 using System.Text;
@@ -21,12 +21,12 @@ public sealed class MainViewModel : ObservableObject
     private string _sessionId = string.Empty;
     private string _sandboxPath = string.Empty;
     private string _workspacePath = string.Empty;
-    private string _statusText = "Ready.";
+    private string _statusText = UiSettingsManager.L("Status.Ready", "Ready.");
     private string _logText = string.Empty;
     private string _filterText = string.Empty;
     private StatusFilterOption _selectedStatusFilter = StatusFilterOption.All;
     private DiffEntryViewModel? _selectedDiffEntry;
-    private string _detailText = "Select a changed file to see details.";
+    private string _detailText = UiSettingsManager.L("Detail.SelectFile", "Select a changed file to see details.");
     private bool _isBusy;
     private ConflictResolution _conflictResolution = ConflictResolution.KeepBoth;
     private int _lastExitCode;
@@ -59,7 +59,7 @@ public sealed class MainViewModel : ObservableObject
         if (_service is null)
         {
             AppendLog("[warning] No ISandboxService implementation found in FolderSandbox.Core. UI is ready, but sandbox operations require a Core service implementation.");
-            StatusText = "Core service not available (UI only).";
+            StatusText = L("Status.CoreNotAvailable", "Core service not available (UI only).");
         }
     }
 
@@ -213,13 +213,13 @@ public sealed class MainViewModel : ObservableObject
     private void SelectAll()
     {
         foreach (var e in DiffEntries) e.IsSelected = true;
-        AppendLog("Selected all changes.");
+        AppendLog(L("Log.SelectedAll", "Selected all changes."));
     }
 
     private void SelectNone()
     {
         foreach (var e in DiffEntries) e.IsSelected = false;
-        AppendLog("Cleared selection.");
+        AppendLog(L("Log.ClearedSelection", "Cleared selection."));
     }
 
     private void BrowseSource()
@@ -228,7 +228,7 @@ public sealed class MainViewModel : ObservableObject
         {
             var dlg = new OpenFolderDialog
             {
-                Title = "Select source folder to sandbox",
+                Title = L("Dialog.SelectSource", "Select source folder to sandbox"),
                 Multiselect = false,
             };
 
@@ -238,13 +238,13 @@ public sealed class MainViewModel : ObservableObject
             if (dlg.ShowDialog() == true && !string.IsNullOrWhiteSpace(dlg.FolderName))
             {
                 SourcePath = dlg.FolderName;
-                AppendLog($"Source folder: {SourcePath}");
+                AppendLog($"{L("Log.SourceFolder", "Source folder:")} {SourcePath}");
             }
         }
         catch (Exception ex)
         {
             AppendLog("[error] Browse failed: " + ex.Message);
-            SetStatus("Browse failed: " + ex.Message, isError: true);
+            SetStatus(L("Status.BrowseFailed", "Browse failed:") + " " + ex.Message, isError: true);
         }
     }
 
@@ -254,7 +254,7 @@ public sealed class MainViewModel : ObservableObject
         var source = ValidateSourcePath();
         if (source is null) return;
 
-        await RunBusyAsync("Creating sandbox...", async ct =>
+        await RunBusyAsync(L("Status.CreatingSandbox", "Creating sandbox..."), async ct =>
         {
             await CreateSandboxCoreAsync(svc, source, ct).ConfigureAwait(false);
         });
@@ -273,7 +273,7 @@ public sealed class MainViewModel : ObservableObject
         AppendLog($"  sandbox: {meta.SandboxPath}");
         AppendLog($"  workspace: {WorkspacePath}");
         AppendLog($"  mode:    {meta.Mode}");
-        SetStatus($"Sandbox created: {meta.SessionId}");
+        SetStatus($"{L("Status.SandboxCreated", "Sandbox created:")} {meta.SessionId}");
     }
 
     private async Task RunCommandAsync()
@@ -281,7 +281,7 @@ public sealed class MainViewModel : ObservableObject
         var command = (CommandText ?? string.Empty).Trim();
         if (string.IsNullOrWhiteSpace(command))
         {
-            SetStatus("Command is required.", isError: true);
+            SetStatus(L("Status.CommandRequired", "Command is required."), isError: true);
             return;
         }
 
@@ -295,7 +295,7 @@ public sealed class MainViewModel : ObservableObject
             if (source is null) return;
         }
 
-        await RunBusyAsync("Preparing sandbox...", async ct =>
+        await RunBusyAsync(L("Status.PreparingSandbox", "Preparing sandbox..."), async ct =>
         {
             if (!HasSession)
             {
@@ -306,7 +306,7 @@ public sealed class MainViewModel : ObservableObject
             if (string.IsNullOrWhiteSpace(workspace) || !Directory.Exists(workspace))
                 throw new DirectoryNotFoundException("Sandbox workspace not found: " + workspace);
 
-            DispatcherInvoke(() => StatusText = $"Running: {command}");
+            DispatcherInvoke(() => StatusText = $"{L("Status.Running", "Running:")} {command}");
             AppendLog($"> {command}");
             AppendLog($"  (cwd: {workspace})");
 
@@ -323,7 +323,7 @@ public sealed class MainViewModel : ObservableObject
             });
 
             AppendLog($"[exit {result.ExitCode}] duration={result.Duration.TotalSeconds:0.###}s");
-            SetStatus($"Command finished with exit code {result.ExitCode}.");
+            SetStatus($"{L("Status.CommandFinished", "Command finished with exit code")} {result.ExitCode}.");
         });
 
         // Refresh diff after command (best effort).
@@ -344,7 +344,7 @@ public sealed class MainViewModel : ObservableObject
     {
         if (!HasSession)
         {
-            SetStatus("No active session.", isError: true);
+            SetStatus(L("Status.NoActiveSession", "No active session."), isError: true);
             return;
         }
 
@@ -353,17 +353,17 @@ public sealed class MainViewModel : ObservableObject
         {
             if (string.IsNullOrWhiteSpace(workspace) || !Directory.Exists(workspace))
             {
-                SetStatus("Workspace directory not found: " + workspace, isError: true);
+                SetStatus(L("Status.WorkspaceNotFound", "Workspace directory not found:") + " " + workspace, isError: true);
                 return;
             }
 
             ProcessRunner.OpenShell(workspace);
             AppendLog($"Opened shell in: {workspace}");
-            SetStatus("Shell opened in sandbox workspace.");
+            SetStatus(L("Status.ShellOpened", "Shell opened in sandbox workspace."));
         }
         catch (Exception ex)
         {
-            SetStatus("Failed to open shell: " + ex.Message, isError: true);
+            SetStatus(L("Status.FailedOpenShell", "Failed to open shell:") + " " + ex.Message, isError: true);
             AppendLog("[error] " + ex);
         }
     }
@@ -373,7 +373,7 @@ public sealed class MainViewModel : ObservableObject
         if (!TryGetService(out var svc)) return;
         if (!EnsureSession()) return;
 
-        await RunBusyAsync("Computing diff...", async ct =>
+        await RunBusyAsync(L("Status.ComputingDiff", "Computing diff..."), async ct =>
         {
             var report = await svc.DiffAsync(SessionId, ct).ConfigureAwait(false);
             DispatcherInvoke(() =>
@@ -388,7 +388,7 @@ public sealed class MainViewModel : ObservableObject
             });
 
             AppendLog($"Diff: +{report.Added} ~{report.Modified} -{report.Deleted} (total {report.Entries.Count})");
-            SetStatus($"Diff ready: {report.Entries.Count} change(s).");
+            SetStatus($"{L("Status.DiffReady", "Diff ready:")} {report.Entries.Count}");
         });
     }
 
@@ -397,7 +397,7 @@ public sealed class MainViewModel : ObservableObject
         var selected = DiffEntries.Where(e => e.IsSelected).Select(e => e.RelativePath).ToList();
         if (selected.Count == 0)
         {
-            SetStatus("No rows selected.", isError: true);
+            SetStatus(L("Status.NoRowsSelected", "No rows selected."), isError: true);
             return;
         }
 
@@ -408,7 +408,7 @@ public sealed class MainViewModel : ObservableObject
     {
         if (DiffEntries.Count == 0)
         {
-            SetStatus("No changes to apply. Refresh diff first.", isError: true);
+            SetStatus(L("Status.NoChangesToApply", "No changes to apply. Refresh diff first."), isError: true);
             return;
         }
 
@@ -423,12 +423,12 @@ public sealed class MainViewModel : ObservableObject
         var resolution = PromptConflictResolution(confirmation);
         if (resolution is null)
         {
-            AppendLog("Apply canceled.");
-            SetStatus("Apply canceled.");
+            AppendLog(L("Status.ApplyCanceled", "Apply canceled."));
+            SetStatus(L("Status.ApplyCanceled", "Apply canceled."));
             return;
         }
 
-        await RunBusyAsync("Applying changes...", async ct =>
+        await RunBusyAsync(L("Status.ApplyingChanges", "Applying changes..."), async ct =>
         {
             var result = await svc.ApplyAsync(SessionId, selectedPaths, resolution.Value, ct).ConfigureAwait(false);
             AppendLog($"Apply result: applied={result.AppliedPaths.Count} conflicts={result.Conflicts.Count} skipped={result.SkippedPaths.Count}");
@@ -442,11 +442,11 @@ public sealed class MainViewModel : ObservableObject
             if (result.HasConflicts)
             {
                 DispatcherInvoke(() => ShowConflictsSummary(result));
-                SetStatus($"Applied with {result.Conflicts.Count} conflict(s).");
+                SetStatus(Lf("Status.AppliedWithConflicts", "Applied with {0} conflict(s).", result.Conflicts.Count));
             }
             else
             {
-                SetStatus($"Applied {result.AppliedPaths.Count} change(s).");
+                SetStatus(Lf("Status.AppliedChanges", "Applied {0} change(s).", result.AppliedPaths.Count));
             }
         });
 
@@ -459,20 +459,20 @@ public sealed class MainViewModel : ObservableObject
         if (!EnsureSession()) return;
 
         var confirm = MessageBox.Show(
-            $"Discard sandbox session '{SessionId}'?{Environment.NewLine}{Environment.NewLine}This removes sandbox workspace data (source files are not changed).",
-            "Discard sandbox",
+            Lf("Dialog.DiscardConfirm", "Discard sandbox session '{0}'?{1}{1}This removes sandbox workspace data (source files are not changed).", SessionId, Environment.NewLine),
+            L("Dialog.DiscardTitle", "Discard sandbox"),
             MessageBoxButton.YesNo,
             MessageBoxImage.Warning,
             MessageBoxResult.No);
 
         if (confirm != MessageBoxResult.Yes)
         {
-            AppendLog("Discard canceled.");
-            SetStatus("Discard canceled.");
+            AppendLog(L("Status.DiscardCanceled", "Discard canceled."));
+            SetStatus(L("Status.DiscardCanceled", "Discard canceled."));
             return;
         }
 
-        await RunBusyAsync("Discarding sandbox...", async ct =>
+        await RunBusyAsync(L("Status.DiscardingSandbox", "Discarding sandbox..."), async ct =>
         {
             await svc.DiscardAsync(SessionId, ct).ConfigureAwait(false);
             AppendLog($"Session discarded: {SessionId}");
@@ -480,14 +480,14 @@ public sealed class MainViewModel : ObservableObject
             {
                 DiffEntries.Clear();
                 RaisePropertyChanged(nameof(SummaryText));
-                DetailText = "Select a changed file to see details.";
+                DetailText = L("Detail.SelectFile", "Select a changed file to see details.");
                 SessionId = string.Empty;
                 SandboxPath = string.Empty;
                 WorkspacePath = string.Empty;
                 HasLastExitCode = false;
                 LastExitCode = 0;
             });
-            SetStatus("Session discarded.");
+            SetStatus(L("Status.SessionDiscarded", "Session discarded."));
         });
     }
 
@@ -523,7 +523,7 @@ public sealed class MainViewModel : ObservableObject
         if (result.Conflicts.Count > 50)
             sb.AppendLine($"... and {result.Conflicts.Count - 50} more.");
 
-        MessageBox.Show(sb.ToString(), "Apply completed with conflicts", MessageBoxButton.OK, MessageBoxImage.Warning);
+        MessageBox.Show(sb.ToString(), L("Dialog.ApplyCompletedWithConflicts", "Apply completed with conflicts"), MessageBoxButton.OK, MessageBoxImage.Warning);
     }
 
     private void ApplySession(SessionMeta meta)
@@ -544,7 +544,7 @@ public sealed class MainViewModel : ObservableObject
         var source = (SourcePath ?? string.Empty).Trim();
         if (string.IsNullOrWhiteSpace(source))
         {
-            SetStatus("Source folder is required.", isError: true);
+            SetStatus(L("Status.SourceRequired", "Source folder is required."), isError: true);
             return null;
         }
 
@@ -554,13 +554,13 @@ public sealed class MainViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            SetStatus("Invalid source path: " + ex.Message, isError: true);
+            SetStatus(L("Status.InvalidSourcePath", "Invalid source path:") + " " + ex.Message, isError: true);
             return null;
         }
 
         if (!Directory.Exists(source))
         {
-            SetStatus("Source folder does not exist: " + source, isError: true);
+            SetStatus(L("Status.SourceNotFound", "Source folder does not exist:") + " " + source, isError: true);
             return null;
         }
 
@@ -602,7 +602,7 @@ public sealed class MainViewModel : ObservableObject
     {
         if (entry is null)
         {
-            DispatcherInvoke(() => DetailText = "Select a changed file to see details.");
+            DispatcherInvoke(() => DetailText = L("Detail.SelectFile", "Select a changed file to see details."));
             return;
         }
 
@@ -613,7 +613,7 @@ public sealed class MainViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            DispatcherInvoke(() => DetailText = "Failed to build detail view: " + ex.Message);
+            DispatcherInvoke(() => DetailText = L("Detail.Failed", "Failed to build detail view:") + " " + ex.Message);
         }
     }
 
@@ -631,13 +631,13 @@ public sealed class MainViewModel : ObservableObject
 
         if (entry.IsBinary)
         {
-            sb.AppendLine("binary file changed");
+            sb.AppendLine(L("Detail.BinaryChanged", "binary file changed"));
             return sb.ToString();
         }
 
         if (!entry.IsText && !LooksLikeTextByExtension(entry.RelativePath))
         {
-            sb.AppendLine("binary file changed");
+            sb.AppendLine(L("Detail.BinaryChanged", "binary file changed"));
             return sb.ToString();
         }
 
@@ -711,7 +711,7 @@ public sealed class MainViewModel : ObservableObject
     {
         if (_service is null)
         {
-            SetStatus("Core service is not available. Implement ISandboxService in FolderSandbox.Core.", isError: true);
+            SetStatus(L("Status.CoreNotAvailable", "Core service not available (UI only)."), isError: true);
             AppendLog("[error] No ISandboxService implementation found. Add a concrete SandboxService in Core.");
             svc = null!;
             return false;
@@ -724,7 +724,7 @@ public sealed class MainViewModel : ObservableObject
     private bool EnsureSession()
     {
         if (HasSession) return true;
-        SetStatus("No active session. Create a sandbox first.", isError: true);
+        SetStatus(L("Status.NoSessionCreateFirst", "No active session. Create a sandbox first."), isError: true);
         return false;
     }
 
@@ -741,12 +741,12 @@ public sealed class MainViewModel : ObservableObject
         catch (OperationCanceledException)
         {
             AppendLog("[canceled] Operation canceled.");
-            SetStatus("Canceled.");
+            SetStatus(L("Status.Canceled", "Canceled."));
         }
         catch (Exception ex)
         {
             AppendLog("[error] " + ex);
-            SetStatus("Error: " + ex.Message, isError: true);
+            SetStatus(L("Status.Error", "Error:") + " " + ex.Message, isError: true);
         }
         finally
         {
@@ -785,6 +785,13 @@ public sealed class MainViewModel : ObservableObject
         LogText = next;
     }
 
+
+    private static string L(string key, string fallback) => UiSettingsManager.L(key, fallback);
+    private static string Lf(string key, string fallback, params object[] args)
+    {
+        var fmt = UiSettingsManager.L(key, fallback);
+        try { return string.Format(fmt, args); } catch { return fmt; }
+    }
     private static void DispatcherInvoke(Action action)
     {
         var d = Application.Current?.Dispatcher;

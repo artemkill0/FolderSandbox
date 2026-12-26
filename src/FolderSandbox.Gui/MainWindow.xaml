@@ -1,20 +1,14 @@
-<Window x:Class="FolderSandbox.Gui.MainWindow"
+﻿<Window x:Class="FolderSandbox.Gui.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="FolderSandbox (Portable)" Height="820" Width="1360" MinHeight="640" MinWidth="1000"
-        WindowStartupLocation="CenterScreen">
+        Title="{DynamicResource App.Title}" Height="820" Width="1360" MinHeight="640" MinWidth="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBackgroundBrush}">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
-        <Style TargetType="Button">
-            <Setter Property="Padding" Value="10,4"/>
-            <Setter Property="MinWidth" Value="88"/>
-        </Style>
-        <Style TargetType="TextBox">
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-        </Style>
     </Window.Resources>
 
     <Grid Margin="12">
@@ -28,7 +22,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Source + mode -->
+        <!-- Source + mode + settings -->
         <Grid Grid.Row="0" Margin="0,0,0,8">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -36,12 +30,14 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0" Text="Source folder:" VerticalAlignment="Center" Margin="0,0,8,0"/>
-            <TextBox Grid.Column="1" Text="{Binding SourcePath, UpdateSourceTrigger=PropertyChanged}" MinWidth="300" Margin="0,0,8,0" ToolTip="Source folder path (Unicode and long paths supported)."/>
-            <Button Grid.Column="2" Content="Browse..." Command="{Binding BrowseCommand}" Margin="0,0,12,0"/>
-            <TextBlock Grid.Column="3" Text="Mode:" VerticalAlignment="Center" Margin="0,0,8,0"/>
-            <ComboBox Grid.Column="4" Width="100" ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedMode}" />
+            <TextBlock Grid.Column="0" Text="{DynamicResource Label.SourceFolder}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBox Grid.Column="1" Text="{Binding SourcePath, UpdateSourceTrigger=PropertyChanged}" MinWidth="300" Margin="0,0,8,0" ToolTip="{DynamicResource Tip.SourcePath}"/>
+            <Button Grid.Column="2" Content="{DynamicResource Btn.Browse}" Command="{Binding BrowseCommand}" Margin="0,0,12,0"/>
+            <TextBlock Grid.Column="3" Text="{DynamicResource Label.Mode}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <ComboBox Grid.Column="4" Width="100" ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedMode}" Margin="0,0,12,0" />
+            <Button Grid.Column="5" Content="{DynamicResource Menu.Settings}" Click="SettingsButton_Click" MinWidth="96"/>
         </Grid>
 
         <!-- Commands -->
@@ -53,16 +49,16 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <Button Grid.Column="0" Content="Create Sandbox" Command="{Binding CreateSandboxCommand}" Margin="0,0,8,0"/>
+            <Button Grid.Column="0" Content="{DynamicResource Btn.CreateSandbox}" Command="{Binding CreateSandboxCommand}" Margin="0,0,8,0"/>
             <TextBox Grid.Column="1" Text="{Binding CommandText, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0"
-                     ToolTip="Command to run inside sandbox workspace (executed via cmd.exe /d /c)."/>
-            <Button Grid.Column="2" Content="Run Command" Command="{Binding RunCommandCommand}" Margin="0,0,8,0"/>
-            <Button Grid.Column="3" Content="Open Shell" Command="{Binding OpenShellCommand}" Margin="0,0,8,0"/>
-            <Button Grid.Column="4" Content="Refresh Diff" Command="{Binding RefreshDiffCommand}"/>
+                     ToolTip="{DynamicResource Tip.Command}"/>
+            <Button Grid.Column="2" Content="{DynamicResource Btn.RunCommand}" Command="{Binding RunCommandCommand}" Margin="0,0,8,0"/>
+            <Button Grid.Column="3" Content="{DynamicResource Btn.OpenShell}" Command="{Binding OpenShellCommand}" Margin="0,0,8,0"/>
+            <Button Grid.Column="4" Content="{DynamicResource Btn.RefreshDiff}" Command="{Binding RefreshDiffCommand}"/>
         </Grid>
 
         <!-- Session info -->
-        <Border Grid.Row="2" BorderBrush="#FFCCCCCC" BorderThickness="1" Padding="8" Margin="0,0,0,8" Background="#FFF9F9F9">
+        <Border Grid.Row="2" BorderBrush="{DynamicResource PanelBorderBrush}" BorderThickness="1" Padding="8" Margin="0,0,0,8" Background="{DynamicResource PanelBackgroundBrush}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -74,12 +70,12 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="Session ID:" FontWeight="SemiBold" Margin="0,0,8,2"/>
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource Label.SessionId}" FontWeight="SemiBold" Margin="0,0,8,2"/>
                 <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding SessionId, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent" Margin="0,0,12,2"/>
-                <TextBlock Grid.Row="0" Grid.Column="2" Text="Sandbox path:" FontWeight="SemiBold" Margin="0,0,8,2"/>
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="{DynamicResource Label.SandboxPath}" FontWeight="SemiBold" Margin="0,0,8,2"/>
                 <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding SandboxPath, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent" Margin="0,0,0,2"/>
 
-                <TextBlock Grid.Row="1" Grid.Column="0" Text="Workspace:" FontWeight="SemiBold" Margin="0,0,8,0"/>
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource Label.Workspace}" FontWeight="SemiBold" Margin="0,0,8,0"/>
                 <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Text="{Binding WorkspacePath, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent"/>
             </Grid>
         </Border>
@@ -99,13 +95,13 @@
                 </Grid.RowDefinitions>
 
                 <DockPanel Grid.Row="0" Margin="0,0,0,6">
-                    <TextBlock Text="Diff" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                    <TextBlock Text="Filter:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock Text="{DynamicResource Label.Diff}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <TextBlock Text="{DynamicResource Label.Filter}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                     <ComboBox Width="110" ItemsSource="{Binding StatusFilters}" SelectedItem="{Binding SelectedStatusFilter}" Margin="0,0,8,0"/>
-                    <TextBox Width="220" Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0" ToolTip="Filter by path (substring or wildcard * ?)."/>
-                    <Button Content="Select all" Command="{Binding SelectAllCommand}" Padding="8,2" MinWidth="0" Margin="0,0,6,0"/>
-                    <Button Content="Select none" Command="{Binding SelectNoneCommand}" Padding="8,2" MinWidth="0" Margin="0,0,8,0"/>
-                    <TextBlock Text="{Binding SummaryText}" VerticalAlignment="Center" Foreground="#FF444444"/>
+                    <TextBox Width="220" Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0" ToolTip="{DynamicResource Tip.Filter}"/>
+                    <Button Content="{DynamicResource Btn.SelectAll}" Command="{Binding SelectAllCommand}" Padding="8,2" MinWidth="0" Margin="0,0,6,0"/>
+                    <Button Content="{DynamicResource Btn.SelectNone}" Command="{Binding SelectNoneCommand}" Padding="8,2" MinWidth="0" Margin="0,0,8,0"/>
+                    <TextBlock Text="{Binding SummaryText}" VerticalAlignment="Center" Foreground="{DynamicResource SubtleTextBrush}"/>
                 </DockPanel>
 
                 <DataGrid Grid.Row="1"
@@ -120,27 +116,27 @@
                           HeadersVisibility="Column"
                           IsReadOnly="False">
                     <DataGrid.Columns>
-                        <DataGridCheckBoxColumn Header="Apply" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="52" IsReadOnly="False"/>
-                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="80" IsReadOnly="True"/>
-                        <DataGridTextColumn Header="Path" Binding="{Binding RelativePath}" Width="*" IsReadOnly="True"/>
-                        <DataGridTextColumn Header="Size Before" Binding="{Binding SizeBeforeDisplay}" Width="95" IsReadOnly="True"/>
-                        <DataGridTextColumn Header="Size After" Binding="{Binding SizeAfterDisplay}" Width="95" IsReadOnly="True"/>
-                        <DataGridTextColumn Header="Modified Before" Binding="{Binding ModifiedBeforeDisplay}" Width="140" IsReadOnly="True"/>
-                        <DataGridTextColumn Header="Modified After" Binding="{Binding ModifiedAfterDisplay}" Width="140" IsReadOnly="True"/>
-                        <DataGridTextColumn Header="Hash Before" Binding="{Binding HashBeforeDisplay}" Width="130" IsReadOnly="True"/>
-                        <DataGridTextColumn Header="Hash After" Binding="{Binding HashAfterDisplay}" Width="130" IsReadOnly="True"/>
+                        <DataGridCheckBoxColumn Header="{DynamicResource Col.Apply}" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="52" IsReadOnly="False"/>
+                        <DataGridTextColumn Header="{DynamicResource Col.Status}" Binding="{Binding Status}" Width="80" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="{DynamicResource Col.Path}" Binding="{Binding RelativePath}" Width="*" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="{DynamicResource Col.SizeBefore}" Binding="{Binding SizeBeforeDisplay}" Width="95" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="{DynamicResource Col.SizeAfter}" Binding="{Binding SizeAfterDisplay}" Width="95" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="{DynamicResource Col.ModifiedBefore}" Binding="{Binding ModifiedBeforeDisplay}" Width="140" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="{DynamicResource Col.ModifiedAfter}" Binding="{Binding ModifiedAfterDisplay}" Width="140" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="{DynamicResource Col.HashBefore}" Binding="{Binding HashBeforeDisplay}" Width="130" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="{DynamicResource Col.HashAfter}" Binding="{Binding HashAfterDisplay}" Width="130" IsReadOnly="True"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </Grid>
 
-            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#FFE5E5E5" ShowsPreview="True"/>
+            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{DynamicResource GridSplitterBrush}" ShowsPreview="True"/>
 
             <Grid Grid.Column="2">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
-                <TextBlock Grid.Row="0" Text="Detail / text diff" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <TextBlock Grid.Row="0" Text="{DynamicResource Label.Detail}" FontWeight="SemiBold" Margin="0,0,0,6"/>
                 <TextBox Grid.Row="1"
                          Text="{Binding DetailText, Mode=OneWay}"
                          IsReadOnly="True"
@@ -149,7 +145,8 @@
                          HorizontalScrollBarVisibility="Auto"
                          FontFamily="Consolas"
                          FontSize="12"
-                         TextWrapping="NoWrap"/>
+                         TextWrapping="NoWrap"
+                         Background="{DynamicResource LogBackgroundBrush}"/>
             </Grid>
         </Grid>
 
@@ -163,13 +160,13 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <Button Grid.Column="0" Content="Apply Selected" Command="{Binding ApplySelectedCommand}" Margin="0,0,8,0"/>
-            <Button Grid.Column="1" Content="Apply All" Command="{Binding ApplyAllCommand}" Margin="0,0,8,0"/>
-            <Button Grid.Column="2" Content="Discard" Command="{Binding DiscardCommand}" Margin="0,0,12,0"/>
-            <TextBlock Grid.Column="3" Text="Conflict policy:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <Button Grid.Column="0" Content="{DynamicResource Btn.ApplySelected}" Command="{Binding ApplySelectedCommand}" Margin="0,0,8,0"/>
+            <Button Grid.Column="1" Content="{DynamicResource Btn.ApplyAll}" Command="{Binding ApplyAllCommand}" Margin="0,0,8,0"/>
+            <Button Grid.Column="2" Content="{DynamicResource Btn.Discard}" Command="{Binding DiscardCommand}" Margin="0,0,12,0"/>
+            <TextBlock Grid.Column="3" Text="{DynamicResource Label.ConflictPolicy}" VerticalAlignment="Center" Margin="0,0,8,0"/>
             <ComboBox Grid.Column="4" Width="160" HorizontalAlignment="Left" ItemsSource="{Binding ConflictResolutions}" SelectedItem="{Binding SelectedConflictResolution}" />
             <StackPanel Grid.Column="5" Orientation="Horizontal" HorizontalAlignment="Right">
-                <TextBlock Text="Last exit code:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <TextBlock Text="{DynamicResource Label.LastExitCode}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                 <TextBlock Text="{Binding LastExitCode}" FontWeight="SemiBold" VerticalAlignment="Center"/>
             </StackPanel>
         </Grid>
@@ -181,8 +178,8 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
             <DockPanel Grid.Row="0" Margin="0,0,0,4">
-                <TextBlock Text="Log / status" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                <Button DockPanel.Dock="Right" Content="Clear" Command="{Binding ClearLogCommand}" Width="70" Padding="6,2"/>
+                <TextBlock Text="{DynamicResource Label.LogStatus}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <Button DockPanel.Dock="Right" Content="{DynamicResource Btn.Clear}" Command="{Binding ClearLogCommand}" Width="70" Padding="6,2"/>
                 <TextBlock />
             </DockPanel>
             <TextBox Grid.Row="1"
@@ -193,16 +190,16 @@
                      HorizontalScrollBarVisibility="Auto"
                      FontFamily="Consolas"
                      FontSize="12"
-                     TextWrapping="NoWrap"/>
+                     TextWrapping="NoWrap"
+                     Background="{DynamicResource LogBackgroundBrush}"/>
         </Grid>
 
         <!-- Status bar -->
-        <Border Grid.Row="6" BorderBrush="#FFCCCCCC" BorderThickness="1" Padding="8,4" Background="#FFF3F3F3">
+        <Border Grid.Row="6" BorderBrush="{DynamicResource PanelBorderBrush}" BorderThickness="1" Padding="8,4" Background="{DynamicResource StatusBarBackgroundBrush}">
             <DockPanel>
-                <TextBlock Text="Status:" FontWeight="SemiBold" Margin="0,0,8,0"/>
+                <TextBlock Text="{DynamicResource Label.Status}" FontWeight="SemiBold" Margin="0,0,8,0"/>
                 <TextBlock Text="{Binding StatusText}" TextTrimming="CharacterEllipsis"/>
             </DockPanel>
         </Border>
     </Grid>
 </Window>
-

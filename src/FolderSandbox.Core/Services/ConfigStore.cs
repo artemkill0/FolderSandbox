@@ -10,10 +10,7 @@ public static class ConfigStore
         {
             var cfg = JsonUtil.Load<AppConfig>(AppConfig.ConfigPath());
             if (cfg == null) return new AppConfig();
-            // Ensure defaults
-            if (string.IsNullOrWhiteSpace(cfg.SandboxStorageRoot))
-                cfg.SandboxStorageRoot = AppConfig.DefaultSandboxStorageRoot();
-            cfg.DefaultExcludes ??= new List<string> { ".git", "node_modules", "__pycache__", "*.tmp" };
+            cfg.Normalize();
             return cfg;
         }
         catch
@@ -24,6 +21,7 @@ public static class ConfigStore
 
     public static void SaveConfig(AppConfig config)
     {
+        config.Normalize();
         JsonUtil.Save(AppConfig.ConfigPath(), config);
     }
 

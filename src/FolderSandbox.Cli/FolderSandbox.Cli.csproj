@@ -7,9 +7,9 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>fsb</AssemblyName>
     <ApplicationIcon>..\..\assets\FolderSandbox.ico</ApplicationIcon>
-    <Version>0.1.0</Version>
-    <FileVersion>0.1.0.0</FileVersion>
-    <InformationalVersion>0.1.0-portable</InformationalVersion>
+    <Version>0.2.0</Version>
+    <FileVersion>0.2.0.0</FileVersion>
+    <InformationalVersion>0.2.0-portable</InformationalVersion>
     <Product>FolderSandbox CLI (Portable)</Product>
     <AssemblyTitle>FolderSandbox CLI (Portable)</AssemblyTitle>
   </PropertyGroup>

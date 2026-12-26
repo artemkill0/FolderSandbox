@@ -1,0 +1,119 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- Window / general -->
+    <sys:String x:Key="App.Title">FolderSandbox (Portable)</sys:String>
+    <sys:String x:Key="Menu.Settings">Settings</sys:String>
+    <sys:String x:Key="Menu.Settings.Access">_Settings</sys:String>
+
+    <!-- Source/mode -->
+    <sys:String x:Key="Label.SourceFolder">Source folder:</sys:String>
+    <sys:String x:Key="Label.Mode">Mode:</sys:String>
+    <sys:String x:Key="Btn.Browse">Browse...</sys:String>
+    <sys:String x:Key="Tip.SourcePath">Source folder path (Unicode and long paths supported).</sys:String>
+
+    <!-- Commands -->
+    <sys:String x:Key="Btn.CreateSandbox">Create Sandbox</sys:String>
+    <sys:String x:Key="Btn.RunCommand">Run Command</sys:String>
+    <sys:String x:Key="Btn.OpenShell">Open Shell</sys:String>
+    <sys:String x:Key="Btn.RefreshDiff">Refresh Diff</sys:String>
+    <sys:String x:Key="Tip.Command">Command to run inside sandbox workspace (executed via cmd.exe /d /c).</sys:String>
+
+    <!-- Session -->
+    <sys:String x:Key="Label.SessionId">Session ID:</sys:String>
+    <sys:String x:Key="Label.SandboxPath">Sandbox path:</sys:String>
+    <sys:String x:Key="Label.Workspace">Workspace:</sys:String>
+
+    <!-- Diff -->
+    <sys:String x:Key="Label.Diff">Diff</sys:String>
+    <sys:String x:Key="Label.Filter">Filter:</sys:String>
+    <sys:String x:Key="Tip.Filter">Filter by path (substring or wildcard * ?).</sys:String>
+    <sys:String x:Key="Btn.SelectAll">Select all</sys:String>
+    <sys:String x:Key="Btn.SelectNone">Select none</sys:String>
+    <sys:String x:Key="Col.Apply">Apply</sys:String>
+    <sys:String x:Key="Col.Status">Status</sys:String>
+    <sys:String x:Key="Col.Path">Path</sys:String>
+    <sys:String x:Key="Col.SizeBefore">Size Before</sys:String>
+    <sys:String x:Key="Col.SizeAfter">Size After</sys:String>
+    <sys:String x:Key="Col.ModifiedBefore">Modified Before</sys:String>
+    <sys:String x:Key="Col.ModifiedAfter">Modified After</sys:String>
+    <sys:String x:Key="Col.HashBefore">Hash Before</sys:String>
+    <sys:String x:Key="Col.HashAfter">Hash After</sys:String>
+    <sys:String x:Key="Label.Detail">Detail / text diff</sys:String>
+
+    <!-- Actions -->
+    <sys:String x:Key="Btn.ApplySelected">Apply Selected</sys:String>
+    <sys:String x:Key="Btn.ApplyAll">Apply All</sys:String>
+    <sys:String x:Key="Btn.Discard">Discard</sys:String>
+    <sys:String x:Key="Label.ConflictPolicy">Conflict policy:</sys:String>
+    <sys:String x:Key="Label.LastExitCode">Last exit code:</sys:String>
+
+    <!-- Log/status -->
+    <sys:String x:Key="Label.LogStatus">Log / status</sys:String>
+    <sys:String x:Key="Btn.Clear">Clear</sys:String>
+    <sys:String x:Key="Label.Status">Status:</sys:String>
+
+    <!-- Settings dialog -->
+    <sys:String x:Key="Settings.Title">Settings</sys:String>
+    <sys:String x:Key="Settings.Theme">Theme:</sys:String>
+    <sys:String x:Key="Settings.Language">Language:</sys:String>
+    <sys:String x:Key="Settings.Theme.Light">Light</sys:String>
+    <sys:String x:Key="Settings.Theme.Dark">Dark</sys:String>
+    <sys:String x:Key="Settings.Language.En">English</sys:String>
+    <sys:String x:Key="Settings.Language.Ru">Русский</sys:String>
+    <sys:String x:Key="Settings.Save">Save</sys:String>
+    <sys:String x:Key="Settings.Cancel">Cancel</sys:String>
+    <sys:String x:Key="Settings.Note">Theme and language are applied immediately after saving.</sys:String>
+
+    <!-- Status/messages (C#) -->
+    <sys:String x:Key="Status.Ready">Ready.</sys:String>
+    <sys:String x:Key="Status.CoreNotAvailable">Core service not available (UI only).</sys:String>
+    <sys:String x:Key="Status.BrowseFailed">Browse failed:</sys:String>
+    <sys:String x:Key="Status.SandboxCreated">Sandbox created:</sys:String>
+    <sys:String x:Key="Status.CommandRequired">Command is required.</sys:String>
+    <sys:String x:Key="Status.CommandFinished">Command finished with exit code</sys:String>
+    <sys:String x:Key="Status.NoActiveSession">No active session.</sys:String>
+    <sys:String x:Key="Status.WorkspaceNotFound">Workspace directory not found:</sys:String>
+    <sys:String x:Key="Status.ShellOpened">Shell opened in sandbox workspace.</sys:String>
+    <sys:String x:Key="Status.FailedOpenShell">Failed to open shell:</sys:String>
+    <sys:String x:Key="Status.DiffReady">Diff ready:</sys:String>
+    <sys:String x:Key="Status.NoRowsSelected">No rows selected.</sys:String>
+    <sys:String x:Key="Status.NoChangesToApply">No changes to apply. Refresh diff first.</sys:String>
+    <sys:String x:Key="Status.ApplyCanceled">Apply canceled.</sys:String>
+    <sys:String x:Key="Status.AppliedWithConflicts">Applied with {0} conflict(s).</sys:String>
+    <sys:String x:Key="Status.AppliedChanges">Applied {0} change(s).</sys:String>
+    <sys:String x:Key="Status.DiscardCanceled">Discard canceled.</sys:String>
+    <sys:String x:Key="Status.SessionDiscarded">Session discarded.</sys:String>
+    <sys:String x:Key="Status.SourceRequired">Source folder is required.</sys:String>
+    <sys:String x:Key="Status.InvalidSourcePath">Invalid source path:</sys:String>
+    <sys:String x:Key="Status.SourceNotFound">Source folder does not exist:</sys:String>
+    <sys:String x:Key="Status.NoSessionCreateFirst">No active session. Create a sandbox first.</sys:String>
+    <sys:String x:Key="Status.Canceled">Canceled.</sys:String>
+    <sys:String x:Key="Status.Error">Error:</sys:String>
+    <sys:String x:Key="Status.CreatingSandbox">Creating sandbox...</sys:String>
+    <sys:String x:Key="Status.PreparingSandbox">Preparing sandbox...</sys:String>
+    <sys:String x:Key="Status.Running">Running:</sys:String>
+    <sys:String x:Key="Status.ComputingDiff">Computing diff...</sys:String>
+    <sys:String x:Key="Status.ApplyingChanges">Applying changes...</sys:String>
+    <sys:String x:Key="Status.DiscardingSandbox">Discarding sandbox...</sys:String>
+    <sys:String x:Key="Dialog.SelectSource">Select source folder to sandbox</sys:String>
+    <sys:String x:Key="Dialog.DiscardTitle">Discard sandbox</sys:String>
+    <sys:String x:Key="Dialog.DiscardConfirm">Discard sandbox session '{0}'?
+
+This removes sandbox workspace data (source files are not changed).</sys:String>
+    <sys:String x:Key="Dialog.ApplyTitle">Apply changes</sys:String>
+    <sys:String x:Key="Conflict.Title">Apply changes</sys:String>
+    <sys:String x:Key="Conflict.Message">Apply changes to source folder?</sys:String>
+    <sys:String x:Key="Conflict.Description">If a conflict is detected (source changed since sandbox was created), choose how to resolve it:</sys:String>
+    <sys:String x:Key="Conflict.Policy">Conflict policy:</sys:String>
+    <sys:String x:Key="Conflict.Help">Keep both (recommended): never loses data; writes a .fsb-conflict copy. Overwrite: replaces source. Skip: leaves the conflicting source file unchanged.</sys:String>
+    <sys:String x:Key="Conflict.Apply">Apply</sys:String>
+    <sys:String x:Key="Conflict.Cancel">Cancel</sys:String>
+    <sys:String x:Key="Dialog.ApplyCompletedWithConflicts">Apply completed with conflicts</sys:String>
+    <sys:String x:Key="Detail.SelectFile">Select a changed file to see details.</sys:String>
+    <sys:String x:Key="Detail.Failed">Failed to build detail view:</sys:String>
+    <sys:String x:Key="Detail.BinaryChanged">binary file changed</sys:String>
+    <sys:String x:Key="Log.SelectedAll">Selected all changes.</sys:String>
+    <sys:String x:Key="Log.ClearedSelection">Cleared selection.</sys:String>
+    <sys:String x:Key="Log.SourceFolder">Source folder:</sys:String>
+</ResourceDictionary>

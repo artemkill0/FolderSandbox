@@ -1,4 +1,16 @@
-namespace FolderSandbox.Core.Models;
+﻿namespace FolderSandbox.Core.Models;
+
+public enum AppTheme
+{
+    Light,
+    Dark
+}
+
+public enum AppLanguage
+{
+    En,
+    Ru
+}
 
 public sealed class AppConfig
 {
@@ -12,6 +24,12 @@ public sealed class AppConfig
         "__pycache__",
         "*.tmp"
     };
+
+    /// <summary>UI theme: Light or Dark.</summary>
+    public string Theme { get; set; } = "Light";
+
+    /// <summary>UI language: en or ru.</summary>
+    public string Language { get; set; } = "en";
 
     public static string DefaultSandboxStorageRoot()
     {
@@ -31,6 +49,23 @@ public sealed class AppConfig
     {
         var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         return Path.Combine(local, "FolderSandbox", "logs");
+    }
+
+    public AppTheme GetTheme()
+        => string.Equals(Theme, "Dark", StringComparison.OrdinalIgnoreCase) ? AppTheme.Dark : AppTheme.Light;
+
+    public AppLanguage GetLanguage()
+        => string.Equals(Language, "ru", StringComparison.OrdinalIgnoreCase) ? AppLanguage.Ru : AppLanguage.En;
+
+    public void Normalize()
+    {
+        if (string.IsNullOrWhiteSpace(SandboxStorageRoot))
+            SandboxStorageRoot = DefaultSandboxStorageRoot();
+        DefaultExcludes ??= new List<string> { ".git", "node_modules", "__pycache__", "*.tmp" };
+        Theme = GetTheme() == AppTheme.Dark ? "Dark" : "Light";
+        Language = GetLanguage() == AppLanguage.Ru ? "ru" : "en";
+        if (CleanupDays < 0) CleanupDays = 14;
+        if (MinFreeSpaceMb < 0) MinFreeSpaceMb = 1024;
     }
 }
 

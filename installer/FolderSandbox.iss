@@ -1,5 +1,5 @@
 #define AppName "FolderSandbox"
-#define AppVersion "0.2.0"
+#define AppVersion "0.2.1"
 #define AppPublisher "FolderSandbox"
 #define AppExeName "FolderSandbox.exe"
 #define CliExeName "fsb.exe"

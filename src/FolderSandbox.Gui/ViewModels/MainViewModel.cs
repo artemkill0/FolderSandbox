@@ -792,6 +792,24 @@ public sealed class MainViewModel : ObservableObject
         var fmt = UiSettingsManager.L(key, fallback);
         try { return string.Format(fmt, args); } catch { return fmt; }
     }
+
+    public void RefreshLocalizedTexts()
+    {
+        // Refresh defaults that were captured at construction time.
+        if (string.IsNullOrWhiteSpace(SessionId) && DiffEntries.Count == 0)
+        {
+            StatusText = L("Status.Ready", "Ready.");
+            DetailText = L("Detail.SelectFile", "Select a changed file to see details.");
+        }
+        else
+        {
+            // Keep current status/log but refresh the placeholder detail if it was the default.
+            var en = "Select a changed file to see details.";
+            var ru = "Выберите изменённый файл, чтобы увидеть детали.";
+            if (DetailText == en || DetailText == ru)
+                DetailText = L("Detail.SelectFile", en);
+        }
+    }
     private static void DispatcherInvoke(Action action)
     {
         var d = Application.Current?.Dispatcher;

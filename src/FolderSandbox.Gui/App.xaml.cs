@@ -13,8 +13,38 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        CurrentConfig = ConfigStore.LoadConfig();
-        UiSettingsManager.Apply(CurrentConfig);
+        try
+        {
+            CurrentConfig = ConfigStore.LoadConfig();
+        }
+        catch
+        {
+            CurrentConfig = new AppConfig();
+        }
+
+        try
+        {
+            UiSettingsManager.Apply(CurrentConfig);
+        }
+        catch (Exception ex)
+        {
+            // Fallback to defaults so the app still starts.
+            try
+            {
+                CurrentConfig.Theme = "Light";
+                CurrentConfig.Language = "en";
+                UiSettingsManager.Apply(CurrentConfig);
+            }
+            catch
+            {
+                // ignore - built-in App.xaml defaults remain
+            }
+            MessageBox.Show(
+                "Settings could not be applied. Defaults were used.\n\n" + ex.Message,
+                "FolderSandbox",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+        }
 
         var window = new MainWindow();
         MainWindow = window;

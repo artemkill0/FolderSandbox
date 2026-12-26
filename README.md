@@ -70,7 +70,7 @@ dotnet publish src/FolderSandbox.Gui/FolderSandbox.Gui.csproj -c Release -r win-
 Имена артефактов в GitHub Release:
 - `fsb-portable-win-x64.exe`
 - `FolderSandbox-portable-win-x64.exe`
-- `FolderSandbox-Setup-v0.2.0-win-x64.exe`
+- `FolderSandbox-Setup-v0.2.1-win-x64.exe`
 - `SHA256SUMS.txt`
 
 Команда релиза (только после подтверждения готовности):
@@ -93,7 +93,7 @@ GPL-3.0. See [LICENSE](LICENSE).
 
 ## Installer (Windows)
 
-Inno Setup installer (`FolderSandbox-Setup-v0.2.0-win-x64.exe`) installs GUI + CLI to Program Files and can add `fsb` to PATH.
+Inno Setup installer (`FolderSandbox-Setup-v0.2.1-win-x64.exe`) installs GUI + CLI to Program Files and can add `fsb` to PATH.
 
 Build locally (requires Inno Setup 6):
 

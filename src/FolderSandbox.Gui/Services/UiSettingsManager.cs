@@ -55,15 +55,12 @@ public static class UiSettingsManager
         if (app == null) return;
 
         var merged = app.Resources.MergedDictionaries;
-        ResourceDictionary? existing = null;
+        // Remove existing dictionaries of the same kind.
         for (int i = merged.Count - 1; i >= 0; i--)
         {
             var md = merged[i];
             if (md.Source != null && md.Source.OriginalString.Contains(pathPrefix, StringComparison.OrdinalIgnoreCase))
-            {
-                existing = md;
                 merged.RemoveAt(i);
-            }
         }
 
         merged.Add(new ResourceDictionary { Source = newUri });

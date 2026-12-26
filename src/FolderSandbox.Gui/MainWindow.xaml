@@ -116,15 +116,33 @@
                           HeadersVisibility="Column"
                           IsReadOnly="False">
                     <DataGrid.Columns>
-                        <DataGridCheckBoxColumn Header="{DynamicResource Col.Apply}" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="52" IsReadOnly="False"/>
-                        <DataGridTextColumn Header="{DynamicResource Col.Status}" Binding="{Binding Status}" Width="80" IsReadOnly="True"/>
-                        <DataGridTextColumn Header="{DynamicResource Col.Path}" Binding="{Binding RelativePath}" Width="*" IsReadOnly="True"/>
-                        <DataGridTextColumn Header="{DynamicResource Col.SizeBefore}" Binding="{Binding SizeBeforeDisplay}" Width="95" IsReadOnly="True"/>
-                        <DataGridTextColumn Header="{DynamicResource Col.SizeAfter}" Binding="{Binding SizeAfterDisplay}" Width="95" IsReadOnly="True"/>
-                        <DataGridTextColumn Header="{DynamicResource Col.ModifiedBefore}" Binding="{Binding ModifiedBeforeDisplay}" Width="140" IsReadOnly="True"/>
-                        <DataGridTextColumn Header="{DynamicResource Col.ModifiedAfter}" Binding="{Binding ModifiedAfterDisplay}" Width="140" IsReadOnly="True"/>
-                        <DataGridTextColumn Header="{DynamicResource Col.HashBefore}" Binding="{Binding HashBeforeDisplay}" Width="130" IsReadOnly="True"/>
-                        <DataGridTextColumn Header="{DynamicResource Col.HashAfter}" Binding="{Binding HashAfterDisplay}" Width="130" IsReadOnly="True"/>
+                        <DataGridCheckBoxColumn Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="52" IsReadOnly="False">
+                            <DataGridCheckBoxColumn.Header><TextBlock Text="{DynamicResource Col.Apply}"/></DataGridCheckBoxColumn.Header>
+                        </DataGridCheckBoxColumn>
+                        <DataGridTextColumn Binding="{Binding Status}" Width="80" IsReadOnly="True">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource Col.Status}"/></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding RelativePath}" Width="*" IsReadOnly="True">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource Col.Path}"/></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding SizeBeforeDisplay}" Width="95" IsReadOnly="True">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource Col.SizeBefore}"/></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding SizeAfterDisplay}" Width="95" IsReadOnly="True">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource Col.SizeAfter}"/></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding ModifiedBeforeDisplay}" Width="140" IsReadOnly="True">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource Col.ModifiedBefore}"/></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding ModifiedAfterDisplay}" Width="140" IsReadOnly="True">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource Col.ModifiedAfter}"/></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding HashBeforeDisplay}" Width="130" IsReadOnly="True">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource Col.HashBefore}"/></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding HashAfterDisplay}" Width="130" IsReadOnly="True">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource Col.HashAfter}"/></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
                     </DataGrid.Columns>
                 </DataGrid>
             </Grid>

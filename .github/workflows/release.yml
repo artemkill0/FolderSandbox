@@ -95,5 +95,5 @@ jobs:
           files: |
             artifacts/release/fsb-portable-win-x64.exe
             artifacts/release/FolderSandbox-portable-win-x64.exe
-            artifacts/release/FolderSandbox-Setup-v0.2.0-win-x64.exe
+            artifacts/release/FolderSandbox-Setup-v0.2.1-win-x64.exe
             artifacts/release/SHA256SUMS.txt

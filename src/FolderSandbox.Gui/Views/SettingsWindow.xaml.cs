@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using FolderSandbox.Core.Models;
 using FolderSandbox.Gui.Services;
+using FolderSandbox.Gui.ViewModels;
 
 namespace FolderSandbox.Gui.Views;
 
@@ -42,6 +43,9 @@ public partial class SettingsWindow : Window
 
         UiSettingsManager.Apply(App.CurrentConfig);
         App.SaveCurrentConfig();
+
+        if (Owner?.DataContext is MainViewModel vm)
+            vm.RefreshLocalizedTexts();
 
         DialogResult = true;
         Close();

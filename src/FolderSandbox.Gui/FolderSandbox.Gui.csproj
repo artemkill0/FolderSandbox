@@ -9,11 +9,11 @@
     <AssemblyName>FolderSandbox</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\..\assets\FolderSandbox.ico</ApplicationIcon>
-    <Version>0.2.1</Version>
-    <FileVersion>0.2.1.0</FileVersion>
-    <InformationalVersion>0.2.1-portable</InformationalVersion>
-    <Product>FolderSandbox (Portable)</Product>
-    <AssemblyTitle>FolderSandbox (Portable)</AssemblyTitle>
+    <Version>0.2.2</Version>
+    <FileVersion>0.2.2.0</FileVersion>
+    <InformationalVersion>0.2.2-portable</InformationalVersion>
+    <Product>FolderSandbox</Product>
+    <AssemblyTitle>FolderSandbox</AssemblyTitle>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\FolderSandbox.Core\FolderSandbox.Core.csproj" />

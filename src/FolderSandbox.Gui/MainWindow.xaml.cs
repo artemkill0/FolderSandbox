@@ -6,10 +6,20 @@ namespace FolderSandbox.Gui;
 
 public partial class MainWindow : Window
 {
+    private readonly MainViewModel _viewModel;
+
     public MainWindow()
     {
         InitializeComponent();
-        DataContext = new MainViewModel();
+        _viewModel = new MainViewModel();
+        DataContext = _viewModel;
+        Loaded += MainWindow_Loaded;
+    }
+
+    private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
+    {
+        Loaded -= MainWindow_Loaded;
+        await _viewModel.CheckForUpdatesOnStartupAsync();
     }
 
     private void SettingsButton_Click(object sender, RoutedEventArgs e)

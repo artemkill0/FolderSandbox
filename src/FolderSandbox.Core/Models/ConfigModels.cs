@@ -31,6 +31,9 @@ public sealed class AppConfig
     /// <summary>UI language: en or ru.</summary>
     public string Language { get; set; } = "en";
 
+    /// <summary>Check GitHub releases for updates on startup.</summary>
+    public bool CheckUpdatesOnStartup { get; set; } = true;
+
     public static string DefaultSandboxStorageRoot()
     {
         var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);

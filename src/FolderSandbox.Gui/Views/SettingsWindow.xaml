@@ -16,6 +16,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
@@ -28,9 +29,12 @@
         <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource Settings.Language}" VerticalAlignment="Center" Margin="0,0,12,12"/>
         <ComboBox Grid.Row="1" Grid.Column="1" x:Name="LanguageCombo" Margin="0,0,0,12" MinWidth="220" DisplayMemberPath="Label" SelectedValuePath="Value"/>
 
-        <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Text="{DynamicResource Settings.Note}" Foreground="{DynamicResource SubtleTextBrush}" TextWrapping="Wrap" Margin="0,0,0,16" MaxWidth="360"/>
+        <CheckBox Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" x:Name="UpdatesCheckBox" Content="{DynamicResource Settings.CheckUpdates}" Margin="0,0,0,12"
+                  Foreground="{DynamicResource TextBrush}"/>
 
-        <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right">
+        <TextBlock Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Text="{DynamicResource Settings.Note}" Foreground="{DynamicResource SubtleTextBrush}" TextWrapping="Wrap" Margin="0,0,0,16" MaxWidth="360"/>
+
+        <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right">
             <Button Content="{DynamicResource Settings.Save}" Width="100" Margin="0,0,8,0" IsDefault="True" Click="Save_Click"/>
             <Button Content="{DynamicResource Settings.Cancel}" Width="100" IsCancel="True"/>
         </StackPanel>

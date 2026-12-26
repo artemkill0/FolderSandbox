@@ -30,6 +30,8 @@ public partial class SettingsWindow : Window
         };
         LanguageCombo.ItemsSource = languageOptions;
         LanguageCombo.SelectedValue = App.CurrentConfig.GetLanguage() == AppLanguage.Ru ? "ru" : "en";
+
+        UpdatesCheckBox.IsChecked = App.CurrentConfig.CheckUpdatesOnStartup;
     }
 
     private void Save_Click(object sender, RoutedEventArgs e)
@@ -39,6 +41,7 @@ public partial class SettingsWindow : Window
 
         App.CurrentConfig.Theme = theme;
         App.CurrentConfig.Language = language;
+        App.CurrentConfig.CheckUpdatesOnStartup = UpdatesCheckBox.IsChecked == true;
         App.CurrentConfig.Normalize();
 
         UiSettingsManager.Apply(App.CurrentConfig);

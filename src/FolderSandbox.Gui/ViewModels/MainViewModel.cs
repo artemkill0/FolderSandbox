@@ -810,6 +810,40 @@ public sealed class MainViewModel : ObservableObject
                 DetailText = L("Detail.SelectFile", en);
         }
     }
+
+    public async Task CheckForUpdatesOnStartupAsync()
+    {
+        try
+        {
+            if (!FolderSandbox.Gui.App.CurrentConfig.CheckUpdatesOnStartup) return;
+
+            var result = await UpdateChecker.CheckAsync().ConfigureAwait(true);
+            if (result == null) return;
+
+            if (result.UpdateAvailable)
+            {
+                AppendLog($"[update] New version available: {result.LatestVersion} (current {result.CurrentVersion}) {result.ReleaseUrl}");
+                StatusText = Lf("Status.UpdateAvailable", "Update available: {0} (current {1}).", result.LatestVersion, result.CurrentVersion);
+
+                var msg = Lf("Update.AvailableMessage",
+                    "A new version of FolderSandbox is available: {0} (current: {1}).\nOpen the release page?",
+                    result.LatestVersion, result.CurrentVersion);
+                var title = L("Update.AvailableTitle", "Update available");
+                var answer = MessageBox.Show(msg, title, MessageBoxButton.YesNo, MessageBoxImage.Information);
+                if (answer == MessageBoxResult.Yes)
+                    UpdateChecker.OpenReleasePage(result.ReleaseUrl);
+            }
+            else
+            {
+                AppendLog($"[update] Up to date ({result.CurrentVersion}).");
+                StatusText = Lf("Status.UpdateUpToDate", "You are using the latest version ({0}).", result.CurrentVersion);
+            }
+        }
+        catch
+        {
+            // Silent: update check must never break the app.
+        }
+    }
     private static void DispatcherInvoke(Action action)
     {
         var d = Application.Current?.Dispatcher;

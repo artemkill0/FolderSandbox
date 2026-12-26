@@ -89,11 +89,11 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          name: FolderSandbox ${{ github.ref_name }} (Portable)
+          name: FolderSandbox ${{ github.ref_name }}
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: |
             artifacts/release/fsb-portable-win-x64.exe
             artifacts/release/FolderSandbox-portable-win-x64.exe
-            artifacts/release/FolderSandbox-Setup-v0.2.1-win-x64.exe
+            artifacts/release/FolderSandbox-Setup-v0.2.2-win-x64.exe
             artifacts/release/SHA256SUMS.txt

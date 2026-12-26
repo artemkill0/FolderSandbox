@@ -1,4 +1,4 @@
-﻿using FolderSandbox.Core.Models;
+using FolderSandbox.Core.Models;
 using FolderSandbox.Core.Services;
 
 namespace FolderSandbox.Gui.Services;
@@ -18,14 +18,27 @@ public static class SandboxServiceLocator
     {
         var asm = typeof(ISandboxService).Assembly;
         var implType = asm.GetTypes()
-            .FirstOrDefault(t => !t.IsAbstract && !t.IsInterface && typeof(ISandboxService).IsAssignableFrom(t) && t.GetConstructor(Type.EmptyTypes) is not null);
+            .FirstOrDefault(t => !t.IsAbstract && !t.IsInterface && typeof(ISandboxService).IsAssignableFrom(t));
 
         if (implType is null)
             return null;
 
         try
         {
-            return (ISandboxService?)Activator.CreateInstance(implType);
+            var ctor = implType.GetConstructor(Type.EmptyTypes);
+            if (ctor is not null)
+                return (ISandboxService?)Activator.CreateInstance(implType);
+
+            // Support constructors where all parameters are optional (e.g. AppConfig? config = null)
+            var optionalCtor = implType.GetConstructors()
+                .FirstOrDefault(c => c.GetParameters().All(p => p.HasDefaultValue));
+            if (optionalCtor is not null)
+            {
+                var args = optionalCtor.GetParameters().Select(p => p.DefaultValue).ToArray();
+                return (ISandboxService?)optionalCtor.Invoke(args);
+            }
+
+            return null;
         }
         catch
         {

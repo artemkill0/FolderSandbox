@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FolderSandbox.Cli/FolderSandbox.Cli.csproj" />
+    <Project Path="src/FolderSandbox.Core/FolderSandbox.Core.csproj" />
+    <Project Path="src/FolderSandbox.Gui/FolderSandbox.Gui.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FolderSandbox.Tests/FolderSandbox.Tests.csproj" />
+  </Folder>
+</Solution>

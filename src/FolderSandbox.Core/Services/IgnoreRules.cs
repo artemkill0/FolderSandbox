@@ -2,11 +2,25 @@
 
 namespace FolderSandbox.Core.Services;
 
-internal sealed class IgnoreRules
+public sealed class IgnoreRules
 {
     private readonly List<Rule> _rules = new();
 
     private sealed record Rule(Regex Regex, bool Negated, bool DirectoryOnly);
+
+    public IgnoreRules() { }
+
+    public IgnoreRules(IEnumerable<string> defaults, string? fsbignoreContent = null)
+    {
+        foreach (var pat in defaults ?? Array.Empty<string>())
+            AddPattern(pat);
+
+        if (!string.IsNullOrEmpty(fsbignoreContent))
+        {
+            foreach (var raw in fsbignoreContent.Replace("\r\n", "\n").Split('\n'))
+                AddPattern(raw);
+        }
+    }
 
     public static IgnoreRules Build(string sourceRoot, IEnumerable<string>? defaultExcludes = null, bool loadFsbiIgnore = true)
     {
@@ -64,7 +78,7 @@ internal sealed class IgnoreRules
         _rules.Add(new Rule(regex, negated, dirOnly));
     }
 
-    public bool IsIgnored(string relativePath, bool isDirectory)
+    public bool IsIgnored(string relativePath, bool isDirectory = false)
     {
         if (string.IsNullOrEmpty(relativePath)) return false;
         var rel = relativePath.Replace('\\', '/').TrimStart('/');

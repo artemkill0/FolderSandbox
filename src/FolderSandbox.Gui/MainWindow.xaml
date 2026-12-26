@@ -1,10 +1,10 @@
-﻿<Window x:Class="FolderSandbox.Gui.MainWindow"
+<Window x:Class="FolderSandbox.Gui.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="FolderSandbox" Height="820" Width="1360" MinHeight="640" MinWidth="1000"
+        Title="FolderSandbox (Portable)" Height="820" Width="1360" MinHeight="640" MinWidth="1000"
         WindowStartupLocation="CenterScreen">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />

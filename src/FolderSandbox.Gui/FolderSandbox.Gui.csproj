@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
@@ -8,6 +8,12 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>FolderSandbox</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\FolderSandbox.ico</ApplicationIcon>
+    <Version>0.1.0</Version>
+    <FileVersion>0.1.0.0</FileVersion>
+    <InformationalVersion>0.1.0-portable</InformationalVersion>
+    <Product>FolderSandbox (Portable)</Product>
+    <AssemblyTitle>FolderSandbox (Portable)</AssemblyTitle>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\FolderSandbox.Core\FolderSandbox.Core.csproj" />

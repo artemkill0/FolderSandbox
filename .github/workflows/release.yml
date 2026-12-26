@@ -72,8 +72,8 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path artifacts/release | Out-Null
-          Copy-Item artifacts/publish/cli/fsb.exe artifacts/release/fsb.exe -Force
-          Copy-Item artifacts/publish/gui/FolderSandbox.exe artifacts/release/FolderSandbox.exe -Force
+          Copy-Item artifacts/publish/cli/fsb.exe artifacts/release/fsb-portable-win-x64.exe -Force
+          Copy-Item artifacts/publish/gui/FolderSandbox.exe artifacts/release/FolderSandbox-portable-win-x64.exe -Force
           $setup = Get-ChildItem artifacts/installer -Filter "*.exe" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
           if (-not $setup) { throw "Installer not found in artifacts/installer" }
           Copy-Item $setup.FullName (Join-Path "artifacts/release" $setup.Name) -Force
@@ -89,11 +89,11 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          name: FolderSandbox ${{ github.ref_name }}
+          name: FolderSandbox ${{ github.ref_name }} (Portable)
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: |
-            artifacts/release/fsb.exe
-            artifacts/release/FolderSandbox.exe
+            artifacts/release/fsb-portable-win-x64.exe
+            artifacts/release/FolderSandbox-portable-win-x64.exe
             artifacts/release/FolderSandbox-Setup-v0.1.0-win-x64.exe
             artifacts/release/SHA256SUMS.txt

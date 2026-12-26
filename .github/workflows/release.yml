@@ -54,12 +54,29 @@ jobs:
           -p:DebugSymbols=false
           -o artifacts/publish/gui
 
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup -y --no-progress
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { $iscc = "C:\Program Files\Inno Setup 6\ISCC.exe" }
+          if (-not (Test-Path $iscc)) { $iscc = (Get-ChildItem "C:\ProgramData\chocolatey\lib" -Filter ISCC.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName) }
+          if (-not $iscc -or -not (Test-Path $iscc)) { throw "ISCC.exe not found" }
+          & $iscc "installer\FolderSandbox.iss"
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
+
       - name: Collect release artifacts
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path artifacts/release | Out-Null
           Copy-Item artifacts/publish/cli/fsb.exe artifacts/release/fsb.exe -Force
           Copy-Item artifacts/publish/gui/FolderSandbox.exe artifacts/release/FolderSandbox.exe -Force
+          $setup = Get-ChildItem artifacts/installer -Filter "*.exe" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          if (-not $setup) { throw "Installer not found in artifacts/installer" }
+          Copy-Item $setup.FullName (Join-Path "artifacts/release" $setup.Name) -Force
           $hashLines = Get-ChildItem artifacts/release -File |
             Sort-Object Name |
             ForEach-Object {
@@ -78,4 +95,5 @@ jobs:
           files: |
             artifacts/release/fsb.exe
             artifacts/release/FolderSandbox.exe
+            artifacts/release/FolderSandbox-Setup-v0.1.0-win-x64.exe
             artifacts/release/SHA256SUMS.txt

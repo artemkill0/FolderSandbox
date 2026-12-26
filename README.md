@@ -89,3 +89,14 @@ git push origin vX.Y.Z
 ## Лицензия
 
 TBD
+## Installer (Windows)
+
+Inno Setup installer (`FolderSandbox-Setup-v0.1.0-win-x64.exe`) installs GUI + CLI to Program Files and can add `fsb` to PATH.
+
+Build locally (requires Inno Setup 6):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\build-installer.ps1
+```
+
+Installer source: `installer/FolderSandbox.iss`.

@@ -1,4 +1,4 @@
-namespace FolderSandbox.Core.Models;
+﻿namespace FolderSandbox.Core.Models;
 
 public sealed class DiffEntry
 {
@@ -12,6 +12,8 @@ public sealed class DiffEntry
     public string? HashAfter { get; set; }
     public bool IsBinary { get; set; }
     public bool IsText { get; set; }
+    public string? TextDiff { get; set; } // unified diff for text files (Myers)
+    public string? Note { get; set; } // e.g. "binary file; metadata only"
 }
 
 public sealed class DiffReport

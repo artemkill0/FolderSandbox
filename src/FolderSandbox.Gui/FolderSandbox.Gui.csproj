@@ -9,9 +9,9 @@
     <AssemblyName>FolderSandbox</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\..\assets\FolderSandbox.ico</ApplicationIcon>
-    <Version>0.2.2</Version>
-    <FileVersion>0.2.2.0</FileVersion>
-    <InformationalVersion>0.2.2-portable</InformationalVersion>
+    <Version>0.2.3</Version>
+    <FileVersion>0.2.3.0</FileVersion>
+    <InformationalVersion>0.2.3-portable</InformationalVersion>
     <Product>FolderSandbox</Product>
     <AssemblyTitle>FolderSandbox</AssemblyTitle>
   </PropertyGroup>

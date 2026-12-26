@@ -25,16 +25,58 @@
 Требуется .NET SDK 8+ (Windows).
 
 ```powershell
-dotnet restore
-dotnet build -c Release
-dotnet test -c Release
+dotnet restore FolderSandbox.slnx
+dotnet build FolderSandbox.slnx -c Release
+dotnet test FolderSandbox.slnx -c Release
 ```
 
-Portable exe (win-x64):
+Или скриптом:
 
 ```powershell
-dotnet publish src/FolderSandbox.Cli/FolderSandbox.Cli.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o artifacts/cli
-dotnet publish src/FolderSandbox.Gui/FolderSandbox.Gui.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o artifacts/gui
+powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
+```
+
+## Portable publish (win-x64)
+
+Скрипт собирает self-contained single-file exe и кладёт артефакты в `artifacts/`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\publish-win-x64.ps1
+```
+
+Артефакты релиза:
+- `artifacts/fsb.exe` — CLI
+- `artifacts/FolderSandbox.exe` — WPF GUI
+- `artifacts/SHA256SUMS.txt` — SHA256 для обоих exe
+
+Эквивалентные команды вручную:
+
+```powershell
+dotnet publish src/FolderSandbox.Cli/FolderSandbox.Cli.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -p:DebugSymbols=false -o artifacts/publish/cli
+
+dotnet publish src/FolderSandbox.Gui/FolderSandbox.Gui.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -p:DebugSymbols=false -o artifacts/publish/gui
+```
+
+Примечания по publish:
+- `IncludeNativeLibrariesForSelfExtract=true` нужен для single-file (особенно для WPF/native зависимостей).
+- `EnableCompressionInSingleFile=true` уменьшает размер bundle.
+- WPF не поддерживает trimming (`PublishTrimmed` не включать). Single-file WPF работает, но при запуске распаковывает bundle во временную папку (self-extract), поэтому первый старт может быть чуть медленнее.
+
+## CI / Release
+
+- `.github/workflows/ci.yml` — `push`/`pull_request` в `main`: restore, build, test (`windows-latest`, .NET 8.x, NuGet cache).
+- `.github/workflows/release.yml` — push тега `v*`: publish win-x64 single-file для CLI/GUI, генерация `SHA256SUMS.txt`, создание GitHub Release и загрузка артефактов.
+
+Имена артефактов в GitHub Release:
+- `fsb.exe`
+- `FolderSandbox.exe`
+- `SHA256SUMS.txt`
+
+Команда релиза (только после подтверждения готовности):
+
+```powershell
+git tag vX.Y.Z
+git push origin vX.Y.Z
 ```
 
 ## Данные

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="tile" x1="52" y1="34" x2="468" y2="490" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#122B55"/>
+      <stop offset="1" stop-color="#07162E"/>
+    </linearGradient>
+    <linearGradient id="folderBack" x1="104" y1="154" x2="357" y2="386" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8DBBFF"/>
+      <stop offset="1" stop-color="#407CE3"/>
+    </linearGradient>
+    <linearGradient id="folderFront" x1="91" y1="194" x2="366" y2="409" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#63A1FF"/>
+      <stop offset="1" stop-color="#2360CC"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="350" y1="175" x2="441" y2="309" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D8E9FF"/>
+    </linearGradient>
+    <filter id="shadow" x="48" y="75" width="420" height="390" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#tile)"/>
+  <path d="M75 366C119 327 163 309 223 318C284 327 337 370 398 355L436 408H78L75 366Z" fill="#020A18" opacity=".34" filter="url(#shadow)"/>
+  <path d="M86 147C86 131.536 98.536 119 114 119H212L251 158H350C365.464 158 378 170.536 378 186V344C378 359.464 365.464 372 350 372H114C98.536 372 86 359.464 86 344V147Z" fill="url(#folderBack)" stroke="#B7D4FF" stroke-opacity=".6" stroke-width="5"/>
+  <path d="M91 209C91 193.536 103.536 181 119 181H381C396.464 181 409 193.536 409 209V359C409 374.464 396.464 387 381 387H119C103.536 387 91 374.464 91 359V209Z" fill="url(#folderFront)" stroke="#B7D4FF" stroke-opacity=".68" stroke-width="5"/>
+  <path d="M94 221C94 208.85 103.85 199 116 199H384C396.15 199 406 208.85 406 221V237H94V221Z" fill="#8CBDFF" opacity=".42"/>
+  <path d="M358 151L404 169V210C404 245.5 382.5 273.8 358 285C333.5 273.8 312 245.5 312 210V169L358 151Z" fill="#0C2650" opacity=".35"/>
+  <path d="M358 136L406 155V198C406 234.8 384.2 264.2 358 276C331.8 264.2 310 234.8 310 198V155L358 136Z" fill="url(#shield)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M338 200L352 214L380 184" stroke="#20A879" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M118 219H265" stroke="#D8E9FF" stroke-opacity=".32" stroke-width="4" stroke-linecap="round"/>
+</svg>
